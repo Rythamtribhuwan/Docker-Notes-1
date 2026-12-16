@@ -1,0 +1,109 @@
+docker images
+docker pull ubuntu		=> pull ubuntu image
+docker run -itd --name ubu1 ubuntu:latest  => create container for ubuntu
+
+docker exec -it ubu1 /bin/bash			=> go inside container
+
+docker inspect ubu1				=> to check container health 
+
+
+-------------
+
+	Code => Dockerfile => (Build) => Image => (run) => Container
+	
+	
+[root@localhost project1]# ls
+Dockerfile  file1
+[root@localhost project1]# cat Dockerfile 
+FROM ubuntu
+
+
+[root@localhost project1]# docker build -t first:v1 .
+	
+[root@localhost project1]# docker images
+                                                                             i Info →   U  In Use
+IMAGE                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+aarushtechnologies/medical:latest   1699efa9689d        233MB         64.5MB    U   
+first:v1                            9d5937342745        156MB         42.2MB        
+ubuntu:latest                       a8417def3fc3        160MB         45.9MB    U
+
+-----------------------
+
+[root@localhost project1]# docker run -itd --name first-cont first:v1
+dcbfa79599df2b2378271e4d3bf9079ca24c38bb11b71293b63c89957829e55a
+
+[root@localhost project1]# docker ps -a
+CONTAINER ID   IMAGE                               COMMAND              CREATED             STATUS             PORTS                                     NAMES
+dcbfa79599df   first:v1                            "/bin/bash"          29 seconds ago      Up 27 seconds                                                first-cont
+67a73cb316dc   ubuntu:latest                       "/bin/bash"          23 minutes ago      Up 23 minutes                                                ubu1
+2e1b341f1f07   aarushtechnologies/medical:latest   "httpd-foreground"   About an hour ago   Up About an hour   0.0.0.0:1001->80/tcp, [::]:1001->80/tcp   cont1
+
+[root@localhost project1]# docker exec -it first-cont /bin/bash
+root@dcbfa79599df:/# 
+
+
+====================
+COPY localfiles to Containers:
+
+
+root@localhost project1]# cat Dockerfile 
+FROM ubuntu
+
+COPY file1 /opt
+
+[root@localhost project1]# docker build -t first:v2 .
+
+[root@localhost project1]# docker images
+                                                                             i Info →   U  In Use
+IMAGE                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+aarushtechnologies/medical:latest   1699efa9689d        233MB         64.5MB    U   
+first:v1                            9d5937342745        156MB         42.2MB    U   
+first:v2                            e35855b32cac        156MB         42.2MB
+
+
+--------
+
+
+Go inside ubuntu container 
+
+# apt update 		=> update ubuntu package
+# apt install apache2 	=> install httpd for ubuntu
+
+
+
+
+
+
+
+
+
+
+
+
+        
+ubuntu:latest                       a8417def3fc3        160MB         45.9MB    U   
+
+[root@localhost project1]# docker run -itd --name first-cont2 first:v2
+c8ab318c1dcb7f607eea02a1085832e69b9437ab7f97ed55182fa761ac90d521
+
+[root@localhost project1]# docker exec -it first-cont2 /bin/bash                      
+root@c8ab318c1dcb:/# ls
+bin   dev  home  lib64  mnt  proc  run   srv  tmp  var
+boot  etc  lib   media  opt  root  sbin  sys  usr
+
+root@c8ab318c1dcb:/# cd opt/
+
+root@c8ab318c1dcb:/opt# ls
+file1
+
+root@c8ab318c1dcb:/opt# cat file1 
+Hello this is file1
+
+
+
+
+
+
+
+
+  	
